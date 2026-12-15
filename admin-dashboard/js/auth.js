@@ -11,7 +11,7 @@ export const firebaseConfig = {
   appId: "1:154194191934:web:1162736c7eef74837f536f"
 };
 
-export const API_BASE_URL = "https://your-backend-service.onrender.com/api";
+export const API_BASE_URL = "https://bal-mela.onrender.com/api";
 export const PUBLIC_REVIEW_URL = "https://review.eklavyapublicschool.edu.in/review.html";
 
 const app = initializeApp(firebaseConfig);
