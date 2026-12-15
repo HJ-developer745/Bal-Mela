@@ -12,7 +12,7 @@ export const firebaseConfig = {
 };
 
 export const API_BASE_URL = "https://bal-mela.onrender.com/api";
-export const PUBLIC_REVIEW_URL = "https://review.eklavyapublicschool.edu.in/review.html";
+export const PUBLIC_REVIEW_URL = "https://hj-developer745.github.io/public-review/";
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
