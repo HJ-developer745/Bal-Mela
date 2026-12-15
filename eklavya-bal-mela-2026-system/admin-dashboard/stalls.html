@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>74 Stalls &amp; QR Codes – EPS Bal Mela 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/school-logo.png" alt="EPS Logo" class="sidebar-logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>Eklavya Public School</strong>
+          <span>Bal Mela 2026 Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">📊 Dashboard Overview</a>
+        <a href="stalls.html" class="nav-link" data-page="stalls">🏪 74 Stalls &amp; QR Codes</a>
+        <a href="feedback.html" class="nav-link" data-page="feedback">💬 All Visitor Reviews</a>
+        <a href="analytics.html" class="nav-link" data-page="analytics">📈 Parameter Analytics</a>
+        <a href="reports.html" class="nav-link" data-page="reports">📑 Stall Reports &amp; Export</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="btn-outline full-width">🌓 Switch Theme</button>
+        <button type="button" id="logoutBtn" class="btn-danger full-width">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="mobile-menu-btn">☰</button>
+        <div>
+          <h1>74 Stalls &amp; QR Code Generator</h1>
+          <p class="muted">Configure STALL-001 to STALL-074 and generate public review QR codes</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="init74StallsBtn" class="btn-outline">⚡ Initialize 74 Slots</button>
+          <button id="downloadAllZipBtn" class="btn-primary">📦 Download All 74 QRs (ZIP)</button>
+          <button id="printA4SheetBtn" class="btn-secondary">🖨 Print A4 QR Sheets</button>
+        </div>
+      </header>
+
+      <section class="card filter-bar">
+        <input type="text" id="stallSearchInput" class="form-input" placeholder="Search by Stall ID (e.g., STALL-012), Name, or Team..." />
+        <select id="stallStatusFilter" class="form-select">
+          <option value="all">All 74 Stalls</option>
+          <option value="active">Active Stalls Only</option>
+          <option value="inactive">Inactive Stalls Only</option>
+          <option value="configured">Configured Name Only</option>
+        </select>
+      </section>
+
+      <section id="stallsGrid" class="stalls-qr-grid"></section>
+    </main>
+  </div>
+
+  <!-- Edit Stall Modal -->
+  <div id="editStallModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2 id="modalStallTitle">Configure STALL-001</h2>
+      <form id="editStallForm">
+        <input type="hidden" id="editStallId" />
+        <div class="form-group">
+          <label>Stall Name</label>
+          <input type="text" id="editStallName" class="form-input" placeholder="Enter stall title" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="editStallCategory" class="form-input" placeholder="e.g., Food, Science, Games, Art" />
+        </div>
+        <div class="form-group">
+          <label>Student / Team Name</label>
+          <input type="text" id="editStallTeam" class="form-input" placeholder="e.g., Grade 9 - Team Alpha" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="editStallDesc" rows="2" class="form-textarea"></textarea>
+        </div>
+        <div class="form-group checkbox-row">
+          <input type="checkbox" id="editStallActive" checked />
+          <label for="editStallActive">Stall Active on Public Review Form</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="closeModalBtn" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-primary">Save Stall Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/stalls.js"></script>
+  <script type="module" src="js/qr.js"></script>
+</body>
+</html>

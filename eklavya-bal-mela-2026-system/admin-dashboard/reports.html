@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Individual Stall Reports – EPS Bal Mela 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/school-logo.png" alt="EPS Logo" class="sidebar-logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>Eklavya Public School</strong>
+          <span>Bal Mela 2026 Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">📊 Dashboard Overview</a>
+        <a href="stalls.html" class="nav-link" data-page="stalls">🏪 74 Stalls &amp; QR Codes</a>
+        <a href="feedback.html" class="nav-link" data-page="feedback">💬 All Visitor Reviews</a>
+        <a href="analytics.html" class="nav-link" data-page="analytics">📈 Parameter Analytics</a>
+        <a href="reports.html" class="nav-link" data-page="reports">📑 Stall Reports &amp; Export</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="btn-outline full-width">🌓 Switch Theme</button>
+        <button type="button" id="logoutBtn" class="btn-danger full-width">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="mobile-menu-btn">☰</button>
+        <div>
+          <h1>Individual Stall Report Card</h1>
+          <p class="muted">Inspect parameter breakdowns and export individual stall Excel reports</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="reportStallSelector" class="form-select"></select>
+          <button id="exportSingleStallBtn" class="btn-primary">⬇ Export Stall Excel</button>
+        </div>
+      </header>
+
+      <section class="card" id="stallReportHeader">
+        <h2 id="repStallTitle">STALL-001</h2>
+        <p id="repStallMeta" class="muted">Category • Team</p>
+        <div class="kpi-grid mt-16">
+          <div class="kpi-card"><span>Total Parameter Votes</span><strong id="repTotalVotes">0</strong></div>
+          <div class="kpi-card"><span>Direct QR Scans</span><strong id="repQrScans">0</strong></div>
+          <div class="kpi-card"><span>Avg Voter Event Score</span><strong id="repAvgExp">0.0 / 10</strong></div>
+          <div class="kpi-card"><span>A) Cleanliness &amp; Hygiene</span><strong id="repParamA">0</strong></div>
+          <div class="kpi-card"><span>B) Decoration &amp; Ambience</span><strong id="repParamB">0</strong></div>
+          <div class="kpi-card"><span>C) Service &amp; Hospitality</span><strong id="repParamC">0</strong></div>
+          <div class="kpi-card"><span>D) Team Coordination</span><strong id="repParamD">0</strong></div>
+          <div class="kpi-card"><span>E) Value for Money</span><strong id="repParamE">0</strong></div>
+          <div class="kpi-card"><span>F) Best Marketing</span><strong id="repParamF">0</strong></div>
+          <div class="kpi-card"><span>G) Discipline &amp; Etiquettes</span><strong id="repParamG">0</strong></div>
+          <div class="kpi-card"><span>H) Best Taste Together</span><strong id="repParamH">0</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Reviews Nominating or Scanned at This Stall</h3>
+        <div id="stallCommentsList" class="comments-stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/export.js"></script>
+</body>
+</html>

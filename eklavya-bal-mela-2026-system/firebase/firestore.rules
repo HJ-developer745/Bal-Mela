@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Stalls: Public can read active stalls, only Admins can create/update/delete
+    match /stalls/{stallId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Reviews: Visitors cannot read other reviews directly; writes go via backend or validated create
+    match /reviews/{feedbackId} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll([
+        'feedbackId', 'fullName', 'mobileNumber', 'overallExperience',
+        'stallNominations', 'likedMost', 'suggestions', 'createdAt'
+      ]) && request.resource.data.overallExperience is int
+         && request.resource.data.overallExperience >= 1
+         && request.resource.data.overallExperience <= 10;
+      allow update, delete: if isAdmin();
+    }
+
+    // Admins collection: Only existing admins can read/write
+    match /admins/{uid} {
+      allow read: if isAuthenticated() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+  }
+}

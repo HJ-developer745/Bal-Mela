@@ -1,0 +1,24 @@
+{
+  "hosting": [
+    {
+      "target": "review",
+      "public": "public-review",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        { "source": "/review", "destination": "/review.html" }
+      ]
+    },
+    {
+      "target": "admin",
+      "public": "admin-dashboard",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    }
+  ],
+  "firestore": {
+    "rules": "firebase/firestore.rules",
+    "indexes": "firebase/firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "firebase/storage.rules"
+  }
+}

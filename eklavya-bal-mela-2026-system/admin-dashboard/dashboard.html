@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – EPS Bal Mela 2026 Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/school-logo.png" alt="EPS Logo" class="sidebar-logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>Eklavya Public School</strong>
+          <span>Bal Mela 2026 Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">📊 Dashboard Overview</a>
+        <a href="stalls.html" class="nav-link" data-page="stalls">🏪 74 Stalls &amp; QR Codes</a>
+        <a href="feedback.html" class="nav-link" data-page="feedback">💬 All Visitor Reviews</a>
+        <a href="analytics.html" class="nav-link" data-page="analytics">📈 Parameter Analytics</a>
+        <a href="reports.html" class="nav-link" data-page="reports">📑 Stall Reports &amp; Export</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="btn-outline full-width">🌓 Switch Theme</button>
+        <button type="button" id="logoutBtn" class="btn-danger full-width">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="mobile-menu-btn">☰</button>
+        <div>
+          <h1>Bal Mela 2026 Live Command Center</h1>
+          <p class="muted">Real-time synchronization • Eklavya Public School, Junagadh</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="live-indicator">● Live Firestore Sync</span>
+          <button id="quickExportBtn" class="btn-primary">⬇ Export Complete Excel</button>
+        </div>
+      </header>
+
+      <!-- 8 KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card"><span>Total Stalls</span><strong id="kpiTotalStalls">74</strong></div>
+        <div class="kpi-card"><span>Active Stalls</span><strong id="kpiActiveStalls">74</strong></div>
+        <div class="kpi-card"><span>Total Reviews</span><strong id="kpiTotalReviews">0</strong></div>
+        <div class="kpi-card"><span>Overall Event Rating</span><strong id="kpiAvgRating">0.0 / 10</strong></div>
+        <div class="kpi-card"><span>Feedback Today</span><strong id="kpiTodayReviews">0</strong></div>
+        <div class="kpi-card"><span>Most Voted Stall</span><strong id="kpiMostVoted">—</strong></div>
+        <div class="kpi-card"><span>Lowest Voted Stall</span><strong id="kpiLowestVoted">—</strong></div>
+        <div class="kpi-card"><span>Parameters Tracked</span><strong>8 Categories (A–H)</strong></div>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid">
+        <div class="card">
+          <h3>Top 10 Stalls (Total Parameter Nominations)</h3>
+          <canvas id="top10Chart" height="220"></canvas>
+        </div>
+        <div class="card">
+          <h3>Event Experience Distribution (1–10 Scale)</h3>
+          <canvas id="expDistChart" height="220"></canvas>
+        </div>
+      </section>
+
+      <!-- Recent Live Reviews Table -->
+      <section class="card">
+        <div class="card-header-flex">
+          <h3>Recent Visitor Submissions (Live Feed)</h3>
+          <a href="feedback.html" class="btn-outline">View All Reviews →</a>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Visitor Name</th>
+                <th>Mobile</th>
+                <th>Rating (/10)</th>
+                <th>Scanned QR</th>
+                <th>Liked Most @ Bal Mela</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="recentReviewsBody">
+              <tr><td colspan="6" class="text-center">Waiting for live Firestore data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

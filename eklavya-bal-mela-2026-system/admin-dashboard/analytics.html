@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics – EPS Bal Mela 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/school-logo.png" alt="EPS Logo" class="sidebar-logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>Eklavya Public School</strong>
+          <span>Bal Mela 2026 Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">📊 Dashboard Overview</a>
+        <a href="stalls.html" class="nav-link" data-page="stalls">🏪 74 Stalls &amp; QR Codes</a>
+        <a href="feedback.html" class="nav-link" data-page="feedback">💬 All Visitor Reviews</a>
+        <a href="analytics.html" class="nav-link" data-page="analytics">📈 Parameter Analytics</a>
+        <a href="reports.html" class="nav-link" data-page="reports">📑 Stall Reports &amp; Export</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="btn-outline full-width">🌓 Switch Theme</button>
+        <button type="button" id="logoutBtn" class="btn-danger full-width">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="mobile-menu-btn">☰</button>
+        <div>
+          <h1>74-Stall Comparative Analytics</h1>
+          <p class="muted">Live vote comparison across all 74 stalls and 8 judging parameters</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h3>Total Votes Comparison Across All 74 Stalls (STALL-001 to STALL-074)</h3>
+        <div class="chart-scroll-wrap">
+          <canvas id="all74StallsChart" height="280"></canvas>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="card">
+          <h3>Category Winners (Parameters A–H)</h3>
+          <div id="categoryWinnersList" class="winners-list"></div>
+        </div>
+        <div class="card">
+          <h3>Lowest 10 Stalls by Nominations</h3>
+          <canvas id="lowest10Chart" height="230"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/analytics.js"></script>
+</body>
+</html>

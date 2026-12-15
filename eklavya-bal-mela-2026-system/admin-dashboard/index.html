@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – Eklavya Public School Bal Mela 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <img src="assets/school-logo.png" alt="Eklavya Public School Logo" class="login-logo" onerror="this.style.display='none'" />
+    <span class="badge-admin">🔒 Authorized School Administrators Only</span>
+    <h1>Eklavya Public School</h1>
+    <p class="subtitle">Bal Mela 2026 • Management &amp; Analytics Console</p>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label for="adminEmail">Administrator Email</label>
+        <input type="email" id="adminEmail" required placeholder="admin@eklavyapublicschool.edu.in" />
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" required placeholder="••••••••" />
+      </div>
+      <div id="loginError" class="error-banner hidden"></div>
+      <button type="submit" id="loginBtn" class="btn-primary full-width">Sign In to Admin Portal</button>
+    </form>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

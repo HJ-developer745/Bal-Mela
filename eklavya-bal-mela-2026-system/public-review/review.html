@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review of Eklavya Public School's Bal Mela 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="carnival-bg-decor"></div>
+
+  <div class="review-container">
+    <!-- Top Branding Header -->
+    <header class="form-header-card">
+      <div class="header-top-bar">
+        <img src="assets/school-logo.png" alt="Eklavya Public School Logo" class="school-logo-sm" onerror="this.style.display='none'" />
+        <div class="school-meta">
+          <span class="school-name">EKLAVYA PUBLIC SCHOOL</span>
+          <span class="school-loc">Junagadh, Gujarat • Bal Mela 2026</span>
+        </div>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle Theme">🌓</button>
+      </div>
+
+      <div class="header-accent-strip"></div>
+      <h1 class="form-main-title">Review of Eklavya Public School’s Bal Mela 2026</h1>
+      <p class="form-intro">Your feedback celebrates our young innovators and helps award the best stalls across 74 exhibits.</p>
+
+      <!-- Auto-detected Scanned Stall Badge (No photo, strictly clean stall badge) -->
+      <div id="scannedStallBanner" class="scanned-stall-badge hidden">
+        <span class="badge-icon">📍</span>
+        <div>
+          <span class="badge-label">Scanned at Stall</span>
+          <strong id="scannedStallText">STALL-001</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Official Review Form (Strictly structured per paper specification) -->
+    <form id="balMelaReviewForm" novalidate>
+      <!-- Question 1: Full Name -->
+      <section class="form-card">
+        <label for="fullName" class="q-label">
+          <span class="q-num">1)</span> Full Name <span class="req">*</span>
+        </label>
+        <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Enter your full name" required />
+        <span class="field-error" id="err-fullName"></span>
+      </section>
+
+      <!-- Question 2: Mobile Number -->
+      <section class="form-card">
+        <label for="mobileNumber" class="q-label">
+          <span class="q-num">2)</span> Mobile Number <span class="req">*</span>
+        </label>
+        <input type="tel" id="mobileNumber" name="mobileNumber" class="form-input" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required />
+        <span class="field-error" id="err-mobileNumber"></span>
+      </section>
+
+      <!-- Question 3: Rate your experience of EPS Bal Mela 2026 out of 10 (Dropdown 1 to 10) -->
+      <section class="form-card">
+        <label for="overallExperience" class="q-label">
+          <span class="q-num">3)</span> Rate your experience of EPS Bal Mela 2026 out of 10 <span class="req">*</span>
+        </label>
+        <div class="select-with-emoji">
+          <select id="overallExperience" name="overallExperience" class="form-select" required>
+            <option value="">-- Select Rating (1 to 10) --</option>
+            <option value="10">10 – Outstanding / Extraordinary 🌟</option>
+            <option value="9">9 – Excellent 🎉</option>
+            <option value="8">8 – Very Good 😄</option>
+            <option value="7">7 – Good 🙂</option>
+            <option value="6">6 – Pleasant 👍</option>
+            <option value="5">5 – Average 😐</option>
+            <option value="4">4 – Below Average 😕</option>
+            <option value="3">3 – Needs Improvement 🙁</option>
+            <option value="2">2 – Poor 😞</option>
+            <option value="1">1 – Very Poor 😢</option>
+          </select>
+          <span id="ratingEmojiBadge" class="emoji-pill">🎪</span>
+        </div>
+        <span class="field-error" id="err-overallExperience"></span>
+      </section>
+
+      <!-- Question 4: What did you like the most @ Bal Mela? (2 to 3 lines textarea) -->
+      <section class="form-card">
+        <label for="likedMost" class="q-label">
+          <span class="q-num">4)</span> What did you like the most @ Bal Mela? <span class="req">*</span>
+        </label>
+        <textarea id="likedMost" name="likedMost" rows="3" class="form-textarea" placeholder="Write 2 to 3 lines about your favorite moments, activities, or highlights..." required></textarea>
+        <span class="field-error" id="err-likedMost"></span>
+      </section>
+
+      <!-- Question 5: Write the Stall Nos for rating of the Stalls on the basis of following parameters -->
+      <section class="form-card parameters-card">
+        <div class="q-label">
+          <span class="q-num">5)</span> Write the Stall Nos for rating of the Stalls on the basis of following parameters – <span class="req">*</span>
+        </div>
+        <p class="helper-hint">Choose the Stall No. (STALL-001 to STALL-074) that stood out best in each category.</p>
+
+        <div class="parameter-grid">
+          <div class="param-item">
+            <label for="param-A" class="param-label"><strong>A)</strong> Cleanliness &amp; Hygiene <span class="req">*</span></label>
+            <select id="param-A" name="cleanlinessHygiene" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-cleanlinessHygiene"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-B" class="param-label"><strong>B)</strong> Best Decoration &amp; Ambience <span class="req">*</span></label>
+            <select id="param-B" name="decorationAmbience" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-decorationAmbience"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-C" class="param-label"><strong>C)</strong> Best Service &amp; Hospitality <span class="req">*</span></label>
+            <select id="param-C" name="serviceHospitality" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-serviceHospitality"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-D" class="param-label"><strong>D)</strong> Best Team Coordination <span class="req">*</span></label>
+            <select id="param-D" name="teamCoordination" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-teamCoordination"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-E" class="param-label"><strong>E)</strong> Value for Money <span class="req">*</span></label>
+            <select id="param-E" name="valueForMoney" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-valueForMoney"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-F" class="param-label"><strong>F)</strong> Best Marketing <span class="req">*</span></label>
+            <select id="param-F" name="bestMarketing" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-bestMarketing"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-G" class="param-label"><strong>G)</strong> Best Stall for maintaining discipline and etiquettes <span class="req">*</span></label>
+            <select id="param-G" name="disciplineEtiquettes" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-disciplineEtiquettes"></span>
+          </div>
+
+          <div class="param-item">
+            <label for="param-H" class="param-label"><strong>H)</strong> Stall for Best Taste Together <span class="req">*</span></label>
+            <select id="param-H" name="bestTasteTogether" class="form-select stall-dropdown" required></select>
+            <span class="field-error" id="err-bestTasteTogether"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Question 6: Your feedback OR points for improvement of Bal Mela -->
+      <section class="form-card">
+        <label for="suggestions" class="q-label">
+          <span class="q-num">6)</span> Your feedback OR points for improvement of Bal Mela.
+        </label>
+        <textarea id="suggestions" name="suggestions" rows="3" class="form-textarea" placeholder="Share any constructive suggestions to make future Bal Mela events even better..."></textarea>
+      </section>
+
+      <div id="formGlobalAlert" class="alert-box hidden"></div>
+
+      <div class="submit-row">
+        <button type="submit" id="submitReviewBtn" class="btn-submit-carnival">
+          <span class="btn-text">Submit Bal Mela Review</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Thank-You Confirmation Screen -->
+    <section id="thankYouScreen" class="thank-you-card hidden">
+      <div class="confetti-icon">🎉</div>
+      <h2>Thank You for Visiting Bal Mela 2026!</h2>
+      <p>Your feedback has been recorded for <strong>Eklavya Public School, Junagadh</strong>.</p>
+      <div class="receipt-chip">Reference ID: <span id="receiptFeedbackId">—</span></div>
+      <button type="button" id="submitAnotherBtn" class="btn-secondary-carnival">Submit Another Response</button>
+    </section>
+
+    <footer class="form-footer">
+      © 2026 Eklavya Public School, Junagadh, Gujarat • Bal Mela 2026
+    </footer>
+  </div>
+
+  <!-- Firebase Modular SDK (v10) -->
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/review.js"></script>
+</body>
+</html>

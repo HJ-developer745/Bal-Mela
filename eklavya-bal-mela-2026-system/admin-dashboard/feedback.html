@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Visitor Reviews – EPS Bal Mela 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/school-logo.png" alt="EPS Logo" class="sidebar-logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>Eklavya Public School</strong>
+          <span>Bal Mela 2026 Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">📊 Dashboard Overview</a>
+        <a href="stalls.html" class="nav-link" data-page="stalls">🏪 74 Stalls &amp; QR Codes</a>
+        <a href="feedback.html" class="nav-link" data-page="feedback">💬 All Visitor Reviews</a>
+        <a href="analytics.html" class="nav-link" data-page="analytics">📈 Parameter Analytics</a>
+        <a href="reports.html" class="nav-link" data-page="reports">📑 Stall Reports &amp; Export</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="btn-outline full-width">🌓 Switch Theme</button>
+        <button type="button" id="logoutBtn" class="btn-danger full-width">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="mobile-menu-btn">☰</button>
+        <div>
+          <h1>All Visitor Reviews</h1>
+          <p class="muted">Filter, search, and export submitted Bal Mela 2026 feedback records</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="exportFilteredBtn" class="btn-primary">⬇ Export Filtered Excel</button>
+        </div>
+      </header>
+
+      <section class="card filter-bar">
+        <input type="text" id="reviewSearchInput" class="form-input" placeholder="Search visitor name, mobile, comment, or stall ID..." />
+        <select id="reviewStallFilter" class="form-select">
+          <option value="">All Stalls (STALL-001 to STALL-074)</option>
+        </select>
+        <select id="reviewRatingFilter" class="form-select">
+          <option value="">All Experience Ratings (1–10)</option>
+          <option value="10">10 / 10</option>
+          <option value="9">9 / 10</option>
+          <option value="8">8 / 10</option>
+          <option value="7">7 / 10</option>
+          <option value="6">6 or below</option>
+        </select>
+      </section>
+
+      <section class="card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Visitor</th>
+                <th>Mobile</th>
+                <th>Exp (/10)</th>
+                <th>A: Hygiene</th>
+                <th>B: Decor</th>
+                <th>C: Service</th>
+                <th>D: Team</th>
+                <th>E: Value</th>
+                <th>F: Marketing</th>
+                <th>G: Discipline</th>
+                <th>H: Taste</th>
+                <th>Liked Most &amp; Suggestions</th>
+              </tr>
+            </thead>
+            <tbody id="allReviewsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/feedback.js"></script>
+</body>
+</html>
